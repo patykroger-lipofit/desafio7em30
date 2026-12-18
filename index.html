@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desafio 7 em 30 · LIPOFIT</title>
+<meta name="description" content="Desafio 7 em 30 da Paty Kroger: 30 dias de treino em casa ou na academia, protocolo alimentar e acompanhamento no WhatsApp. De R$ 97 por R$ 47.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4d1863">
+<link rel="icon" href="lipofit_simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g1:#4d1863; --g2:#8f2424;
+    --card:rgba(255,255,255,.08); --card2:rgba(255,255,255,.15); --borda:rgba(255,255,255,.16);
+    --txt:#f5eaff; --txt2:#d4b8f0; --txt3:#b89ad4;
+    --ouro:#ffd166; --laranja:#ff9f43; --escuro:#22091f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:linear-gradient(160deg,var(--g1) 0%,#5e1a45 55%,var(--g2) 100%) fixed;background-color:var(--g1);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  .wrap{max-width:520px;margin:0 auto;padding:0 22px}
+  section{padding:52px 0}
+  .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ---------- Faixa do topo ---------- */
+  .faixa{background:var(--escuro);color:var(--ouro);text-align:center;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 16px;line-height:1.4}
+
+  /* ---------- Logo ---------- */
+  .logo{color:#fff;width:100%;max-width:440px;margin:0 auto}
+  .logo svg{width:100%;height:auto;display:block}
+
+  /* ---------- Topo ---------- */
+  .topo{text-align:center;padding:22px 0 10px}
+  .kicker{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);border:1px solid rgba(255,209,102,.4);border-radius:999px;padding:6px 14px}
+  h1{font-size:2rem;font-weight:800;line-height:1.12;margin-top:16px;color:#fff;text-transform:uppercase;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--ouro)}
+  .sub{color:var(--txt2);margin-top:12px;font-size:.98rem}
+  .sub b{color:#fff;font-weight:600}
+
+  .video{position:relative;width:100%;margin-top:24px;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.4);border:1px solid var(--borda);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .video.horizontal{aspect-ratio:16/9}
+  .video.vertical{aspect-ratio:9/16;max-width:330px;margin-left:auto;margin-right:auto}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .dica{font-size:.8rem;color:var(--txt3);margin-top:12px}
+
+  /* ---------- Botão ---------- */
+  .botao{display:block;width:100%;max-width:440px;margin:22px auto 0;background:linear-gradient(135deg,var(--ouro),var(--laranja));color:var(--escuro);text-decoration:none;text-align:center;font-weight:800;font-size:1rem;letter-spacing:.5px;text-transform:uppercase;padding:18px 16px;border-radius:14px;box-shadow:0 12px 28px rgba(255,159,67,.35);transition:transform .12s}
+  .botao:active{transform:scale(.98)}
+  .botao small{display:block;font-size:.74rem;font-weight:600;text-transform:none;letter-spacing:0;opacity:.8;margin-top:1px}
+  .pulsa{animation:pulsa 2.4s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{box-shadow:0 12px 28px rgba(255,159,67,.3)}50%{box-shadow:0 12px 38px rgba(255,209,102,.6)}}
+
+  .confianca{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.74rem;color:var(--txt2)}
+  .confianca span{display:inline-flex;align-items:center;gap:6px}
+  .confianca .ico{width:16px;height:16px;color:var(--ouro)}
+
+  /* ---------- Títulos ---------- */
+  .rotulo{display:block;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+  .titulo{font-size:1.5rem;font-weight:800;text-align:center;line-height:1.2;margin-bottom:14px;color:#fff;text-transform:uppercase;letter-spacing:-.3px}
+  .titulo em{font-style:normal;color:var(--ouro)}
+  .intro{text-align:center;color:var(--txt2);font-size:.93rem;margin-bottom:26px}
+
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:18px}
+  .carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -22px;padding:0 22px 6px;scrollbar-width:none}
+  .carrossel::-webkit-scrollbar{display:none}
+  .carrossel figure{flex:0 0 82%;scroll-snap-align:center;background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:8px}
+  .carrossel img{border-radius:12px;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .pontos{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .pontos i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .2s}
+  .pontos i.on{width:18px;border-radius:3px;background:var(--ouro)}
+  .arraste{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.74rem;color:var(--txt3);margin-top:10px}
+  .arraste .ico{width:14px;height:14px}
+  .aviso{font-size:.7rem;color:var(--txt3);text-align:center;margin-top:10px}
+
+  /* ---------- Depoimentos ---------- */
+  .depos{display:grid;gap:12px}
+  .depo{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:20px 20px 18px;position:relative}
+  .depo::before{content:"\201C";position:absolute;top:2px;right:16px;font-size:4.2rem;line-height:1;color:rgba(255,209,102,.25);font-family:Georgia,serif}
+  .depo blockquote{font-size:.93rem;color:var(--txt);line-height:1.6}
+  .depo blockquote b{color:var(--ouro);font-weight:600}
+  .depo .quem{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .depo .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--borda);display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#fff;flex:none}
+  .depo .quem b{display:block;font-size:.86rem;color:#fff;font-weight:600;line-height:1.2}
+  .depo .quem small{font-size:.74rem;color:var(--txt3)}
+  .estrelas{color:var(--ouro);font-size:.8rem;letter-spacing:2px;margin-bottom:8px}
+  .print{border-radius:18px;overflow:hidden;border:1px solid var(--borda);margin-bottom:12px}
+  .print img{width:100%;height:auto}
+  .print figcaption{background:var(--card);font-size:.72rem;color:var(--txt3);text-align:center;padding:8px}
+
+  /* ---------- Paty ---------- */
+  .paty{display:grid;gap:18px}
+  .paty img{border-radius:18px;border:1px solid var(--borda);width:100%;height:auto}
+  .paty blockquote{font-size:1.15rem;font-weight:700;color:#fff;line-height:1.35;text-align:center}
+  .paty blockquote em{font-style:normal;color:var(--ouro)}
+  .paty p{color:var(--txt2);font-size:.92rem;text-align:center}
+
+  .checks{list-style:none;display:grid;gap:14px}
+  .checks li{display:flex;align-items:flex-start;gap:12px;font-weight:500;color:#fff}
+  .checks .bolinha{width:26px;height:26px;border-radius:50%;background:rgba(255,209,102,.15);color:var(--ouro);display:grid;place-items:center;flex:none;margin-top:1px}
+  .checks .bolinha .ico{width:15px;height:15px;stroke-width:2.6}
+
+  /* ---------- Fases ---------- */
+  .fases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .fase{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:16px 14px}
+  .fase .sem{font-size:.66rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--txt3)}
+  .fase .nome{font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+  .fase p{font-size:.78rem;color:var(--txt2);margin-top:4px;line-height:1.45}
+  .fase .barra-prog{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
+  .fase .barra-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ouro),var(--laranja));border-radius:4px}
+
+  /* ---------- Entregáveis ---------- */
+  .entregas{display:grid;gap:12px}
+  .entrega{display:flex;gap:16px;align-items:flex-start}
+  .entrega .ic{width:46px;height:46px;border-radius:14px;background:var(--card2);border:1px solid var(--borda);display:grid;place-items:center;color:var(--ouro);flex:none}
+  .entrega h3{font-size:1rem;font-weight:700;color:#fff;line-height:1.3}
+  .entrega p{font-size:.86rem;color:var(--txt2);margin-top:3px}
+
+  /* ---------- Celular (app) ---------- */
+  .celular{width:250px;margin:0 auto 30px;border-radius:36px;padding:10px;background:#120612;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.08)}
+  .tela{border-radius:28px;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));padding:18px 14px 20px;position:relative}
+  .tela::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#120612}
+  .tela .logo{max-width:170px;margin-top:10px}
+  .tela .t1{text-align:center;font-size:.5rem;letter-spacing:2px;color:rgba(255,255,255,.9);margin-top:2px}
+  .tela .t2{text-align:center;font-size:.5rem;font-weight:600;letter-spacing:1.5px;color:#fff;margin:6px 0 12px}
+  .treino{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;margin-top:6px}
+  .treino .n{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.17);display:grid;place-items:center;font-size:.55rem;font-weight:700;color:#fff}
+  .treino b{display:block;font-size:.6rem;font-weight:600;color:#fff;line-height:1.3}
+  .treino small{font-size:.5rem;color:var(--txt3)}
+
+  /* ---------- Oferta ---------- */
+  .oferta{background:rgba(255,255,255,.1);border:1px solid rgba(255,209,102,.45);border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative}
+  .oferta .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--ouro),var(--laranja));color:var(--escuro);font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .oferta .nome{font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:1.1rem;color:#fff}
+  .inclui{list-style:none;text-align:left;margin:18px 0 6px;display:grid;gap:9px;font-size:.88rem;color:var(--txt2)}
+  .inclui li{display:flex;gap:10px;align-items:flex-start}
+  .inclui .ico{width:18px;height:18px;color:var(--ouro);stroke-width:2.4;margin-top:2px}
+  .oferta .de{margin-top:18px;color:var(--txt3);font-size:.92rem}
+  .oferta .de s{color:var(--txt2)}
+  .oferta .por{font-size:4rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-2px}
+  .oferta .por span{font-size:1.2rem;font-weight:700;vertical-align:top;margin-right:4px;position:relative;top:10px;letter-spacing:0}
+  .oferta .parcela{font-size:.84rem;color:var(--txt2);margin-top:6px}
+  .formas{font-size:.74rem;color:var(--txt3);margin-top:14px}
+
+  .garantia{display:flex;gap:16px;align-items:center;margin-top:16px}
+  .selo-g{flex:0 0 74px;height:74px;border-radius:50%;border:2px solid var(--ouro);color:var(--ouro);display:grid;place-items:center;text-align:center;font-weight:700;font-size:.6rem;line-height:1.1;letter-spacing:1.5px;text-transform:uppercase}
+  .selo-g b{display:block;font-size:1.7rem;letter-spacing:0;font-weight:800}
+  .garantia h3{font-size:.95rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.3px}
+  .garantia p{font-size:.84rem;color:var(--txt2);margin-top:2px}
+
+  /* ---------- Perguntas ---------- */
+  .faq{display:grid;gap:10px}
+  details{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:15px 16px}
+  summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-size:.94rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ouro);border-bottom:2px solid var(--ouro);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:4px}
+  details[open] summary::after{transform:rotate(-135deg)}
+  details p{margin-top:10px;color:var(--txt2);font-size:.88rem}
+
+  /* ---------- Sobre a Paty ---------- */
+  .assinatura{text-align:center;color:var(--txt2);font-size:.92rem}
+  .assinatura b{color:#fff}
+
+  footer{text-align:center;font-size:.72rem;color:var(--txt3);padding:30px 22px 120px;border-top:1px solid var(--borda)}
+  footer .logo{max-width:150px;margin-bottom:10px;opacity:.85}
+  footer p+p{margin-top:4px}
+
+  /* ---------- Barra fixa ---------- */
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(34,9,31,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--borda);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:14px;transform:translateY(110%);transition:transform .25s}
+  .barra.on{transform:none}
+  .barra .p{font-size:.72rem;line-height:1.15;color:var(--txt3);white-space:nowrap}
+  .barra .p b{display:block;font-size:1.25rem;color:#fff;font-weight:800}
+  .barra .botao{margin:0;max-width:280px;padding:14px 10px;font-size:.88rem}
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     CONFIGURAÇÕES (só mexer aqui)
+     ====================================================== -->
+<script>
+  const CONFIG = {
+    // Checkout da Hotmart (oferta de R$ 47). O "src=tiktok" marca a origem da venda.
+    checkout: "https://pay.hotmart.com/X105597866V?off=f12fsmon&src=tiktok",
+
+    // Vídeo de vendas. Preencha UM dos dois:
+    youtubeId: "EYJomNrA8Mo",     // código do YouTube (o que vem depois de "v=" ou de "youtu.be/")
+    vimeoId: "", vimeoHash: "",   // ou o número do Vimeo
+    formatoVideo: "horizontal",   // "horizontal" (16:9) ou "vertical" (9:16)
+
+    // ID do Pixel do TikTok (opcional). Vazio = desligado.
+    tiktokPixel: ""
+  };
+</script>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+  <symbol id="i-levels" viewBox="0 0 24 24"><path d="M5 20v-5M12 20V10M19 20V4"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></symbol>
+</svg>
+
+<div class="faixa">Para a mulher que quer secar e definir sem viver na academia</div>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="logo" data-logo></div>
+    <span class="kicker">Desafio 7 em 30</span>
+    <h1>Acelere a queima de gordura e <em>defina seu corpo</em> em 30 dias</h1>
+    <p class="sub">Treino em casa ou na academia, protocolo alimentar semana a semana e acompanhamento <b>todo dia no WhatsApp</b>.</p>
+
+    <div id="video" class="video horizontal"></div>
+    <p class="dica">Assista até o final e toque no botão abaixo</p>
+
+    <a class="botao cta pulsa" href="#">Quero entrar no desafio<small>de R$ 97 por R$ 47</small></a>
+    <div class="confianca">
+      <span><svg class="ico"><use href="#i-lock"/></svg>Compra segura</span>
+      <span><svg class="ico"><use href="#i-zap"/></svg>Acesso imediato</span>
+      <span><svg class="ico"><use href="#i-shield"/></svg>7 dias de garantia</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Resultados reais</span>
+    <h2 class="titulo">Alunas que <em>já fizeram</em> o desafio</h2>
+    <div class="carrossel" id="carrossel">
+      <figure><img src="img/resultado-1.jpg" alt="Antes e depois de aluna LIPOFIT" width="720" height="900"></figure>
+      <figure><img src="img/resultado-2.jpg" alt="Antes e depois de aluna LIPOFIT" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="img/resultado-3.jpg" alt="Antes e depois de aluna LIPOFIT" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="img/resultado-4.jpg" alt="Antes e depois de aluna LIPOFIT" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="img/resultado-5.jpg" alt="Antes e depois de aluna LIPOFIT" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="img/resultado-6.jpg" alt="Antes e depois de aluna LIPOFIT" width="720" height="900" loading="lazy"></figure>
+    </div>
+    <div class="pontos" id="pontos"></div>
+    <p class="arraste"><svg class="ico"><use href="#i-swipe"/></svg>Arraste para o lado para ver mais</p>
+    <p class="aviso">Resultados reais de alunas LIPOFIT. Resultados individuais podem variar.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Para quem é</span>
+    <h2 class="titulo">O desafio foi feito <em>para você</em> que:</h2>
+    <ul class="checks card" style="padding:22px">
+      <li><span class="bolinha"><svg class="ico"><use href="#i-check"/></svg></span>Já tentou emagrecer e se frustrou</li>
+      <li><span class="bolinha"><svg class="ico"><use href="#i-check"/></svg></span>Está sem motivação para treinar</li>
+      <li><span class="bolinha"><svg class="ico"><use href="#i-check"/></svg></span>Detesta academia ou não tem tempo de ir</li>
+      <li><span class="bolinha"><svg class="ico"><use href="#i-check"/></svg></span>Quer mais definição muscular</li>
+      <li><span class="bolinha"><svg class="ico"><use href="#i-check"/></svg></span>Quer ver o corpo mudar rápido, com um plano pronto</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Como funciona</span>
+    <h2 class="titulo">30 dias, <em>4 fases</em></h2>
+    <p class="intro">A cada semana o treino e o cardápio sobem um nível, para o seu corpo nunca se acostumar.</p>
+    <div class="fases">
+      <div class="fase"><span class="sem">Semana 1</span><div class="nome">Desperta</div><p>O corpo entra no ritmo.</p><div class="barra-prog"><i style="width:25%"></i></div></div>
+      <div class="fase"><span class="sem">Semana 2</span><div class="nome">Acelera</div><p>Os resultados começam a aparecer.</p><div class="barra-prog"><i style="width:50%"></i></div></div>
+      <div class="fase"><span class="sem">Semana 3</span><div class="nome">Intensifica</div><p>Queima acelerada.</p><div class="barra-prog"><i style="width:75%"></i></div></div>
+      <div class="fase"><span class="sem">Semana 4</span><div class="nome">Transforma</div><p>Reta final, resultado máximo.</p><div class="barra-prog"><i style="width:100%"></i></div></div>
+    </div>
+    <a class="botao cta" href="#">Quero começar agora<small>de R$ 97 por R$ 47</small></a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">O que você recebe</span>
+    <h2 class="titulo">Tudo pronto, <em>na palma da mão</em></h2>
+    <p class="intro">Você não precisa pensar em nada. É abrir o treino do dia e fazer.</p>
+
+    <div class="celular" aria-hidden="true">
+      <div class="tela">
+        <div class="logo" data-logo="mini"></div>
+        <p class="t2">SEMANA 1 · DESPERTA · TREINOS 1 A 5</p>
+        <div class="treino"><span class="n">01</span><div><b>Treino 1 · Segunda-feira</b><small>45s × 15s</small></div></div>
+        <div class="treino"><span class="n">02</span><div><b>Treino 2 · Terça-feira</b><small>30s × 30s</small></div></div>
+        <div class="treino"><span class="n">03</span><div><b>Treino 3 · Quarta-feira</b><small>40s × 20s</small></div></div>
+        <div class="treino"><span class="n">04</span><div><b>Treino 4 · Quinta-feira</b><small>EMOM 20 min</small></div></div>
+        <div class="treino"><span class="n">05</span><div><b>Treino 5 · Sexta-feira</b><small>50s × 10s</small></div></div>
+      </div>
+    </div>
+
+    <div class="entregas">
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-phone"/></svg></div><div><h3>App de treino com vídeos</h3><p>5 treinos por semana com vídeo de cada exercício e cronômetro de descanso.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-dumbbell"/></svg></div><div><h3>Versão casa e versão academia</h3><p>Você escolhe onde treinar, e o treino se adapta à sua rotina.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-levels"/></svg></div><div><h3>3 níveis: iniciante, intermediária e avançada</h3><p>Os professores da equipe direcionam você para o nível certo.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-plate"/></svg></div><div><h3>Protocolo alimentar de 4 semanas</h3><p>Cardápio semana a semana, substituições, refeição livre e lista de compras.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-drop"/></svg></div><div><h3>Protocolo de hidratação</h3><p>Quanto e quando beber água ao longo do dia.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><div><h3>Grupo exclusivo no WhatsApp</h3><p>O treino do dia chega às 5h da manhã, com acompanhamento da equipe.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Depoimentos</span>
+    <h2 class="titulo">O que as alunas <em>estão dizendo</em></h2>
+    <p class="intro">Mensagens que chegam todos os dias no WhatsApp e no Instagram.</p>
+
+    <figure class="print">
+      <img src="img/depoimento-print.jpg" alt="Mensagem de aluna no WhatsApp: sou mãe de 2, sem tempo pra academia, e os resultados vieram treinando em casa" width="720" height="661" loading="lazy">
+      <figcaption>Mensagem real de aluna no WhatsApp</figcaption>
+    </figure>
+
+    <div class="depos">
+      <div class="depo">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>Perdi 1kg apenas, mas estou me sentindo <b>absolutamente mais leve, mais fina</b>. Principalmente braços e pernas. Treino todos os dias e apostei na dieta que a Paty nos mandou, que fez <b>TO-DA diferença</b> pra mim.</blockquote>
+        <div class="quem"><span class="av">K</span><div><b>Karol</b><small>Aluna do Desafio 7 em 30</small></div></div>
+      </div>
+      <div class="depo">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>Acho que diminuí medidas. <b>Entrou em algumas roupas que estavam justas.</b> Me sinto mais durinha.</blockquote>
+        <div class="quem"><span class="av">S</span><div><b>Shirley</b><small>Aluna do Desafio 7 em 30</small></div></div>
+      </div>
+      <div class="depo">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>Tenho 70 anos, treinando em casa, e <b>meu corpo está respondendo muito bem</b>.</blockquote>
+        <div class="quem"><span class="av">A</span><div><b>Aluna LIPOFIT</b><small>70 anos, treina em casa</small></div></div>
+      </div>
+      <div class="depo">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>Treino pago e <b>pernas fritando!</b> Muito, muito obrigada, Paty! Dessa vez tem que ser diferente e não posso desistir.</blockquote>
+        <div class="quem"><span class="av">H</span><div><b>Helena</b><small>Aluna LIPOFIT</small></div></div>
+      </div>
+      <div class="depo">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>Estou treinando aqui na Itália. Obrigada, <b>você é demais</b>, maravilhosa!</blockquote>
+        <div class="quem"><span class="av">A</span><div><b>Aluna LIPOFIT</b><small>Treina de fora do Brasil</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Quem é a Paty</span>
+    <h2 class="titulo">Eu também <em>já estive aí</em></h2>
+    <div class="paty">
+      <img src="img/paty.jpg" alt="Antes e depois da Paty Kroger" width="720" height="900" loading="lazy">
+      <blockquote>“Se eu consegui, <em>você também consegue!</em> Levante-se e deixa o resto comigo e com a minha equipe.”</blockquote>
+      <p>Paty Kroger, criadora do Programa LIPOFIT</p>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap">
+    <div class="oferta">
+      <span class="tag">Oferta especial</span>
+      <p class="nome">Desafio 7 em 30</p>
+      <ul class="inclui">
+        <li><svg class="ico"><use href="#i-check"/></svg>30 dias de treino em 4 fases (casa ou academia)</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>App com vídeos e 3 níveis</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Protocolo alimentar e de hidratação</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Grupo exclusivo no WhatsApp</li>
+      </ul>
+      <p class="de">de <s>R$ 97,00</s> por apenas</p>
+      <p class="por"><span>R$</span>47</p>
+      <p class="parcela">à vista ou 2x de R$ 24,74 no cartão</p>
+      <a class="botao cta pulsa" href="#">Quero entrar agora<small>acesso liberado após a compra</small></a>
+      <p class="formas">Cartão · Pix · Boleto · PayPal — pagamento seguro pela Hotmart</p>
+    </div>
+
+    <div class="garantia card">
+      <div class="selo-g"><span><b>7</b>dias</span></div>
+      <div>
+        <h3>Garantia de 7 dias</h3>
+        <p>Entre, faça os treinos, teste o cardápio. Se não for para você, peça o reembolso pela Hotmart em até 7 dias e receba 100% do valor de volta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="rotulo">Dúvidas</span>
+    <h2 class="titulo">Perguntas <em>frequentes</em></h2>
+    <div class="faq">
+      <details><summary>Sou iniciante. Consigo fazer?</summary><p>Sim. O desafio tem 3 níveis (iniciante, intermediária e avançada), e a equipe de professores direciona você para o treino certo.</p></details>
+      <details><summary>Preciso de academia?</summary><p>Não. Existe a versão para fazer em casa e a versão para academia. Você escolhe.</p></details>
+      <details><summary>Quanto tempo dura?</summary><p>30 dias, divididos em 4 fases: Desperta, Acelera, Intensifica e Transforma. São 5 treinos por semana.</p></details>
+      <details><summary>Como eu recebo os treinos?</summary><p>No grupo exclusivo de alunas no WhatsApp. Todo dia às 5h da manhã chega o link do treino do dia, que abre direto no celular.</p></details>
+      <details><summary>Tem dieta?</summary><p>Sim. Você recebe o protocolo alimentar do desafio, com cardápio para cada semana, substituições, refeição livre e lista de compras.</p></details>
+      <details><summary>O desafio é para homens também?</summary><p>Não. O programa foi pensado exclusivamente para mulheres.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Hotmart e recebe todo o valor de volta.</p></details>
+    </div>
+    <a class="botao cta" href="#">Quero entrar no desafio<small>de R$ 97 por R$ 47</small></a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" data-logo></div>
+  <p>© Programa LIPOFIT · Paty Kroger. Todos os direitos reservados.</p>
+  <p>Pagamento processado pela Hotmart. Resultados individuais podem variar.</p>
+</footer>
+
+<div class="barra" id="barra">
+  <div class="p">de <s>R$ 97</s><b>R$ 47</b></div>
+  <a class="botao cta" href="#">Quero entrar</a>
+</div>
+
+<!-- Logo LIPOFIT (desenho oficial; posicionado automaticamente pela fonte) -->
+<template id="tpl-logo">
+  <svg viewBox="0 0 800 280" role="img" aria-label="Lipofit">
+    <g fill="currentColor">
+      <text class="lf-lip" x="345" y="180" text-anchor="end" style="font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:150px">LIP</text>
+      <text class="lf-fit" x="455" y="180" text-anchor="start" style="font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:150px">FIT</text>
+      <g class="lf-sym" transform="translate(400 127) scale(0.388) translate(-225 -225)">
+        <circle cx="225" cy="225" r="180" fill="none" stroke="currentColor" stroke-width="6"/>
+      <line x1="225" y1="45" x2="225" y2="97.36" stroke="currentColor" stroke-width="6"/>
+      <line x1="362" y1="118" x2="333.5" y2="146.98" stroke="currentColor" stroke-width="6"/>
+      <circle cx="225" cy="225" r="127.64" fill="none" stroke="currentColor" stroke-width="28"/>
+      <path d="M 188.24 319.58 C 197.68 323.88 208.19 326.06 219 326.06 C 219.45 326.06 219.91 325.98 220.36 325.98 C 220.96 326 221.57 326.07 222.18 326.07 C 224.5 326.07 226.84 325.8 229.19 325.41 C 232.7 324.98 236.21 324.32 239.71 323.43 L 252.78 320.08 C 271.01 315.41 286.24 303.86 294.59 288.38 C 320.2 240.85 276.41 185.73 274.54 183.41 C 273.69 182.36 272.25 182 271.01 182.51 C 269.76 183.02 269 184.29 269.13 185.64 C 270.46 198.84 269.9 208.26 268.46 214.99 C 270.79 200.11 263.79 188.49 258.14 181.8 C 255.7 178.91 252.58 176.23 248.32 173.37 C 215.14 151.04 227.21 120.74 227.75 119.46 C 228.28 118.18 227.88 116.69 226.76 115.85 C 225.65 115.02 224.12 115.03 223.03 115.9 C 212.36 124.39 207.95 139.46 206.13 150.61 C 204.91 158.09 205.2 166.3 206.99 175 C 210.09 190.04 207.39 202.39 203.04 211.8 C 204.17 190.09 191.48 166.29 190.7 164.84 C 190.03 163.61 188.61 163 187.27 163.33 C 185.91 163.68 184.96 164.89 184.96 166.29 L 184.96 166.92 C 184.96 180.03 179.96 192.46 170.86 201.92 C 153.27 220.2 145.18 245.18 149.22 268.76 C 153.18 291.86 167.05 309.91 188.26 319.59 Z M 204.22 281.27 C 205.22 282.61 207.12 282.91 208.47 281.91 C 209.23 281.36 209.91 280.76 210.53 280.14 C 214.86 276.05 224.13 265.02 220.64 248.09 C 219.84 244.23 219.71 240.78 220.24 237.55 C 220.46 236.21 220.77 234.74 221.18 233.25 C 222.23 239.22 225.61 246.16 234.27 251.99 C 236.04 253.18 237.3 254.25 238.24 255.36 C 242.17 260.01 245.39 267.56 238.41 277.12 C 237.73 278.06 237.63 279.3 238.17 280.33 C 238.71 281.36 239.64 281.96 240.94 281.97 C 241.3 281.97 244.51 281.8 247.42 278.51 C 250.08 275.51 251.62 270.95 252.05 264.89 C 257.29 274.39 263.22 290 255.93 303.54 C 252.36 310.16 245.8 315.11 237.92 317.13 L 231.39 318.8 C 230.36 319.06 229.34 319.16 228.31 319.32 C 226.13 319.59 223.96 319.78 221.8 319.86 C 217.18 319.81 212.69 318.97 208.68 317.14 C 199.5 312.94 193.5 305.12 191.78 295.11 C 190 284.75 193.59 273.73 201.38 265.64 C 204.22 262.68 206.38 259.24 207.8 255.45 C 209.91 262.23 211.18 271.04 205.99 276.04 C 205.36 276.61 204.93 276.93 204.84 277 C 203.49 278 203.2 279.91 204.21 281.26 Z M 175.23 206.14 C 182.82 198.25 187.87 188.51 189.96 177.99 C 195.64 192.23 202.86 217.79 188.69 231.32 C 187.3 232.57 186.38 233.28 186.18 233.43 C 184.83 234.43 184.54 236.34 185.54 237.69 C 186.54 239.05 188.45 239.33 189.8 238.34 C 191.59 237.02 193.17 235.59 194.55 234.07 C 203.03 225.55 219.29 204.58 212.96 173.77 C 211.31 165.79 211.05 158.33 212.14 151.59 C 213.25 144.79 215.37 136.43 219.42 129.47 C 218.3 142.23 221.17 162.46 244.89 178.43 C 248.68 180.97 251.4 183.29 253.46 185.73 C 260.48 194.03 269.87 211.2 253.94 233.03 C 253.26 233.97 253.16 235.21 253.7 236.24 C 254.25 237.27 255.25 237.9 256.47 237.88 C 257.05 237.87 262.26 237.59 267.23 231.99 C 273.5 224.89 276.42 212.82 275.93 196.01 C 286.93 213.1 307.19 252.12 289.21 285.48 C 282.58 297.79 271.07 307.34 257.11 312.36 C 258.72 310.54 260.16 308.57 261.31 306.43 C 274.59 281.78 252.09 253.46 251.12 252.26 C 250.27 251.21 248.83 250.87 247.59 251.36 C 246.34 251.88 245.58 253.15 245.71 254.5 C 245.75 254.9 245.79 255.3 245.82 255.69 C 244.84 253.89 243.76 252.45 242.9 251.43 C 241.59 249.88 239.93 248.45 237.68 246.94 C 222.19 236.51 227.71 222.43 227.95 221.84 C 228.49 220.56 228.09 219.07 226.98 218.23 C 225.87 217.39 224.34 217.41 223.24 218.28 C 217.52 222.82 215.19 230.73 214.23 236.58 C 213.59 240.5 213.74 244.79 214.68 249.33 C 215.42 252.96 215.46 256.27 215.04 259.22 C 213.45 250.88 209.67 243.77 209.36 243.21 C 208.69 241.98 207.29 241.52 205.93 241.86 C 204.57 242.21 203.63 243.58 203.63 244.98 C 203.63 251.14 201.27 256.97 197 261.41 C 187.87 270.9 183.67 283.89 185.77 296.15 C 187.16 304.25 190.93 311.12 196.59 316.32 C 194.61 315.64 192.67 314.89 190.79 314.03 C 171.46 305.21 158.83 288.76 175.24 206.14 Z M 175.23 206.14"/>
+      </g>
+      <text class="lf-tag" x="400" y="240" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:14px;letter-spacing:5px">SEU PROGRAMA PARA QUEIMA DE GORDURA</text>
+    </g>
+  </svg>
+</template>
+
+<script>
+  // Logo: copia o desenho e alinha o símbolo no lugar do "O" conforme a fonte do aparelho
+  (function(){
+    const tpl = document.getElementById('tpl-logo');
+    document.querySelectorAll('[data-logo]').forEach(el=>{
+      el.appendChild(tpl.content.cloneNode(true));
+      if (el.dataset.logo === 'mini') { const t = el.querySelector('.lf-tag'); t.textContent = 'DESAFIO 7 EM 30 · CASA'; t.setAttribute('y','245'); t.style.fontSize='22px'; }
+    });
+    function alinhar(){
+      document.querySelectorAll('[data-logo] svg').forEach(svg=>{
+        try{
+          const lip=svg.querySelector('.lf-lip'), fit=svg.querySelector('.lf-fit'), sym=svg.querySelector('.lf-sym');
+          const tmp=document.createElementNS('http://www.w3.org/2000/svg','text');
+          tmp.setAttribute('style','font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:150px');
+          tmp.setAttribute('y','180'); tmp.setAttribute('visibility','hidden'); tmp.textContent='O';
+          svg.appendChild(tmp); const b=tmp.getBBox(); svg.removeChild(tmp);
+          if(!b.width) return;
+          const w=b.width, cy=b.y+b.height/2;
+          lip.setAttribute('x',(400-w/2).toFixed(2));
+          fit.setAttribute('x',(400+w/2).toFixed(2));
+          sym.setAttribute('transform','translate(400 '+cy.toFixed(2)+') scale('+(w/283.28).toFixed(3)+') translate(-225 -225)');
+        }catch(e){}
+      });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>setTimeout(alinhar,50));
+    setTimeout(alinhar,300); setTimeout(alinhar,1200);
+  })();
+
+  // Botões → checkout (repassa utm_* da URL para a Hotmart)
+  (function(){
+    const url = new URL(CONFIG.checkout);
+    new URLSearchParams(location.search).forEach((v,k)=>{ if(k.startsWith('utm_')) url.searchParams.set(k,v); });
+    document.querySelectorAll('.cta').forEach(a=>{
+      a.href = url.toString();
+      a.addEventListener('click',()=>{ if(window.ttq) ttq.track('InitiateCheckout',{content_name:'Desafio 7 em 30',value:47,currency:'BRL'}); });
+    });
+  })();
+
+  // Vídeo
+  (function(){
+    const box = document.getElementById('video');
+    box.className = 'video ' + (CONFIG.formatoVideo === 'vertical' ? 'vertical' : 'horizontal');
+    const f = document.createElement('iframe');
+    f.allow = 'autoplay; fullscreen; picture-in-picture';
+    f.allowFullscreen = true;
+    f.title = 'Vídeo do Desafio 7 em 30';
+    if (CONFIG.vimeoId) {
+      const p = new URLSearchParams({title:0,byline:0,portrait:0,dnt:1});
+      if (CONFIG.vimeoHash) p.set('h',CONFIG.vimeoHash);
+      f.src = 'https://player.vimeo.com/video/' + CONFIG.vimeoId + '?' + p;
+    } else {
+      f.src = 'https://www.youtube-nocookie.com/embed/' + CONFIG.youtubeId + '?rel=0&modestbranding=1&playsinline=1';
+    }
+    box.appendChild(f);
+  })();
+
+  // Carrossel de resultados: bolinhas
+  (function(){
+    const c = document.getElementById('carrossel'), p = document.getElementById('pontos');
+    const itens = [...c.children];
+    itens.forEach(()=>p.appendChild(document.createElement('i')));
+    const marcar = ()=>{
+      const centro = c.scrollLeft + c.clientWidth/2;
+      let idx = 0, menor = Infinity;
+      itens.forEach((f,i)=>{ const d = Math.abs(f.offsetLeft + f.offsetWidth/2 - centro); if(d<menor){menor=d; idx=i;} });
+      [...p.children].forEach((b,i)=>b.classList.toggle('on', i===idx));
+    };
+    c.addEventListener('scroll', ()=>requestAnimationFrame(marcar), {passive:true});
+    marcar();
+  })();
+
+  // Barra fixa aparece depois do primeiro botão
+  (function(){
+    const barra = document.getElementById('barra');
+    const primeiro = document.querySelector('.topo .cta');
+    new IntersectionObserver(([e])=>{
+      barra.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(primeiro);
+  })();
+
+  // Pixel do TikTok (só carrega se tiver ID)
+  if (CONFIG.tiktokPixel) {
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+      ttq.load(CONFIG.tiktokPixel);ttq.page();
+    }(window, document, 'ttq');
+  }
+</script>
+</body>
+</html>
