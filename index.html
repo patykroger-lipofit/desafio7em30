@@ -169,6 +169,12 @@
   footer .logo{max-width:150px;margin-bottom:10px;opacity:.85}
   footer p+p{margin-top:4px}
 
+  /* ---------- Aviso de cookies ---------- */
+  .cookies{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:11;max-width:496px;margin:0 auto;background:rgba(34,9,31,.96);border:1px solid var(--borda);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .cookies[hidden]{display:none}
+  .cookies p{font-size:.74rem;color:var(--txt2);line-height:1.4}
+  .cookies button{flex:none;background:transparent;color:var(--ouro);border:1px solid rgba(255,209,102,.5);border-radius:10px;padding:8px 12px;font:600 .74rem Poppins,sans-serif;cursor:pointer}
+
   /* ---------- Barra fixa ---------- */
   .barra{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(34,9,31,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--borda);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:14px;transform:translateY(110%);transition:transform .25s}
   .barra.on{transform:none}
@@ -193,7 +199,7 @@
     formatoVideo: "horizontal",   // "horizontal" (16:9) ou "vertical" (9:16)
 
     // ID do Pixel do TikTok (opcional). Vazio = desligado.
-    tiktokPixel: ""
+    tiktokPixel: "DCIORCRC77U2KH6ROJV0"
   };
 </script>
 
@@ -413,6 +419,11 @@
   <p>Pagamento processado pela Hotmart. Resultados individuais podem variar.</p>
 </footer>
 
+<div class="cookies" id="cookies" hidden>
+  <p>Usamos cookies para medir o acesso a esta página e melhorar os anúncios.</p>
+  <button type="button" id="cookies-ok">Ok, entendi</button>
+</div>
+
 <div class="barra" id="barra">
   <div class="p">de <s>R$ 97</s><b>R$ 47</b></div>
   <a class="botao cta" href="#">Quero entrar</a>
@@ -470,7 +481,7 @@
     new URLSearchParams(location.search).forEach((v,k)=>{ if(k.startsWith('utm_')) url.searchParams.set(k,v); });
     document.querySelectorAll('.cta').forEach(a=>{
       a.href = url.toString();
-      a.addEventListener('click',()=>{ if(window.ttq) ttq.track('InitiateCheckout',{content_name:'Desafio 7 em 30',value:47,currency:'BRL'}); });
+      a.addEventListener('click',()=>{ if(window.ttq) ttq.track('InitiateCheckout',{content_id:'desafio-7em30',content_type:'product',content_name:'Desafio 7 em 30',value:47,currency:'BRL'}); });
     });
   })();
 
@@ -516,13 +527,34 @@
     }).observe(primeiro);
   })();
 
-  // Pixel do TikTok (só carrega se tiver ID)
-  if (CONFIG.tiktokPixel) {
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
-      ttq.load(CONFIG.tiktokPixel);ttq.page();
-    }(window, document, 'ttq');
-  }
+  // Aviso de cookies (LGPD)
+  (function(){
+    const aviso = document.getElementById('cookies');
+    if (!CONFIG.tiktokPixel) return;
+    let ok = false; try { ok = localStorage.getItem('cookies-ok') === '1'; } catch(e){}
+    if (ok) return;
+    aviso.hidden = false;
+    document.getElementById('cookies-ok').addEventListener('click', ()=>{
+      try { localStorage.setItem('cookies-ok','1'); } catch(e){}
+      aviso.hidden = true;
+    });
+  })();
 </script>
+
+<!-- TikTok Pixel Code Start (código oficial do TikTok; o ID vem do CONFIG) -->
+<script>
+if (CONFIG.tiktokPixel) {
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+  ttq.load(CONFIG.tiktokPixel);
+  ttq.page();
+  ttq.track('ViewContent', {content_id:'desafio-7em30', content_type:'product', content_name:'Desafio 7 em 30', value:47, currency:'BRL'});
+}(window, document, 'ttq');
+}
+</script>
+<!-- TikTok Pixel Code End -->
 </body>
 </html>
