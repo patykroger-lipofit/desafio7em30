@@ -190,7 +190,7 @@
      ====================================================== -->
 <script>
   const CONFIG = {
-    // Checkout da Hotmart (oferta de R$ 47). O "src=tiktok" marca a origem da venda.
+    // Checkout da Hotmart (oferta de R$ 47). "src" marca a origem da venda: tiktok por padrão, ou o utm_source do link (ex.: whatsapp).
     checkout: "https://pay.hotmart.com/X105597866V?off=f12fsmon&src=tiktok",
 
     // Vídeo de vendas. Preencha UM dos dois:
@@ -478,7 +478,11 @@
   // Botões → checkout (repassa utm_* da URL para a Hotmart)
   (function(){
     const url = new URL(CONFIG.checkout);
-    new URLSearchParams(location.search).forEach((v,k)=>{ if(k.startsWith('utm_')) url.searchParams.set(k,v); });
+    const params = new URLSearchParams(location.search);
+    params.forEach((v,k)=>{ if(k.startsWith('utm_')) url.searchParams.set(k,v); });
+    // Origem da venda na Hotmart: usa utm_source do link (ex.: whatsapp); sem etiqueta, fica "tiktok"
+    const origem = (params.get('src') || params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+    if (origem) url.searchParams.set('src', origem);
     document.querySelectorAll('.cta').forEach(a=>{
       a.href = url.toString();
       a.addEventListener('click',()=>{ if(window.ttq) ttq.track('InitiateCheckout',{content_id:'desafio-7em30',content_type:'product',content_name:'Desafio 7 em 30',value:47,currency:'BRL'}); });
