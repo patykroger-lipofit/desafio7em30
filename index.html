@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desafio 7 em 30 · LIPOFIT</title>
-<meta name="description" content="Desafio 7 em 30 da Paty Kroger: 30 dias de treino em casa ou na academia, protocolo alimentar e acompanhamento no WhatsApp. De R$ 97 por R$ 47.">
+<meta name="description" content="Desafio 7 em 30 da Paty Kroger: 30 dias de treino em casa ou na academia, protocolo alimentar e de hidratação e suporte com a Paty no WhatsApp. De R$ 97 por R$ 47.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4d1863">
 <link rel="icon" href="lipofit_simbolo.svg" type="image/svg+xml">
@@ -119,6 +119,8 @@
   .entrega .ic{width:46px;height:46px;border-radius:14px;background:var(--card2);border:1px solid var(--borda);display:grid;place-items:center;color:var(--ouro);flex:none}
   .entrega h3{font-size:1rem;font-weight:700;color:#fff;line-height:1.3}
   .entrega p{font-size:.86rem;color:var(--txt2);margin-top:3px}
+  .entrega.bonus{border-color:rgba(255,209,102,.45);background:linear-gradient(135deg,rgba(255,209,102,.12),rgba(255,159,67,.08))}
+  .tag-bonus{display:inline-block;background:linear-gradient(135deg,var(--ouro),var(--laranja));color:var(--escuro);font-size:.62rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:6px}
 
   /* ---------- Celular (app) ---------- */
   .celular{width:250px;margin:0 auto 30px;border-radius:36px;padding:10px;background:#120612;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.08)}
@@ -215,6 +217,8 @@
   <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol>
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9S10.5 4 8 4.5 7.5 9 12 9zm0 0s1.5-5 4-4.5S16.5 9 12 9z"/></symbol>
   <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></symbol>
 </svg>
 
@@ -225,7 +229,7 @@
     <div class="logo" data-logo></div>
     <span class="kicker">Desafio 7 em 30</span>
     <h1>Acelere a queima de gordura e <em>defina seu corpo</em> em 30 dias</h1>
-    <p class="sub">Treino em casa ou na academia, protocolo alimentar semana a semana e acompanhamento <b>todo dia no WhatsApp</b>.</p>
+    <p class="sub">Treino em casa ou na academia, protocolo alimentar e <b>suporte comigo no WhatsApp</b>. Você começa na hora, no seu ritmo.</p>
 
     <div id="video" class="video horizontal"></div>
     <p class="dica">Assista até o final e toque no botão abaixo</p>
@@ -305,13 +309,16 @@
     </div>
 
     <div class="entregas">
-      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-phone"/></svg></div><div><h3>App de treino com vídeos</h3><p>5 treinos por semana com vídeo de cada exercício e cronômetro de descanso.</p></div></div>
-      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-dumbbell"/></svg></div><div><h3>Versão casa e versão academia</h3><p>Você escolhe onde treinar, e o treino se adapta à sua rotina.</p></div></div>
-      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-levels"/></svg></div><div><h3>3 níveis: iniciante, intermediária e avançada</h3><p>Os professores da equipe direcionam você para o nível certo.</p></div></div>
-      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-plate"/></svg></div><div><h3>Protocolo alimentar de 4 semanas</h3><p>Cardápio semana a semana, substituições, refeição livre e lista de compras.</p></div></div>
-      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-drop"/></svg></div><div><h3>Protocolo de hidratação</h3><p>Quanto e quando beber água ao longo do dia.</p></div></div>
-      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><div><h3>Grupo exclusivo no WhatsApp</h3><p>O treino do dia chega às 5h da manhã, com acompanhamento da equipe.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-phone"/></svg></div><div><h3>Treinos de 25 min para casa</h3><p>Com progressão semanal e vídeo de cada exercício no aplicativo exclusivo.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-play"/></svg></div><div><h3>Aulas gravadas</h3><p>Explicação mais detalhada, para quem prefere começar com calma.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-dumbbell"/></svg></div><div><h3>Treinos de 40 a 60 min para academia</h3><p>Sequência definida e ágil, sem fila nos equipamentos, com vídeo de cada exercício no aplicativo.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-plate"/></svg></div><div><h3>Protocolo alimentar</h3><p>Dieta aceleradora com cardápio simples, ingredientes de qualquer mercado e lista de compras no aplicativo.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-drop"/></svg></div><div><h3>Protocolo de hidratação</h3><p>Para reduzir o inchaço e desinflamar o corpo, com calculadora de água dentro do aplicativo.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><div><h3>Suporte comigo no WhatsApp</h3><p>Sou eu mesma respondendo. Me chama quando precisar.</p></div></div>
+      <div class="card entrega"><div class="ic"><svg class="ico"><use href="#i-zap"/></svg></div><div><h3>Início imediato, no seu ritmo</h3><p>Você recebe o acesso na hora da compra, sem grupo cheio de mensagens que só fazem perder tempo. Segue do jeito que cabe na sua rotina.</p></div></div>
+      <div class="card entrega bonus"><div class="ic"><svg class="ico"><use href="#i-gift"/></svg></div><div><span class="tag-bonus">Bônus</span><h3>Treinos Express de 15 min</h3><p>Para os dias corridos. Bônus para quem garantir hoje.</p></div></div>
     </div>
+    <p class="intro" style="margin-top:18px">São <b style="color:#fff">60 dias de acesso</b> para completar com calma e revisitar o que precisar.</p>
   </div>
 </section>
 
@@ -375,9 +382,11 @@
       <p class="nome">Desafio 7 em 30</p>
       <ul class="inclui">
         <li><svg class="ico"><use href="#i-check"/></svg>30 dias de treino em 4 fases (casa ou academia)</li>
-        <li><svg class="ico"><use href="#i-check"/></svg>App com vídeos e 3 níveis</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Aplicativo exclusivo com vídeos e aulas gravadas</li>
         <li><svg class="ico"><use href="#i-check"/></svg>Protocolo alimentar e de hidratação</li>
-        <li><svg class="ico"><use href="#i-check"/></svg>Grupo exclusivo no WhatsApp</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Suporte comigo no WhatsApp</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>60 dias de acesso</li>
+        <li><svg class="ico"><use href="#i-gift"/></svg><span><b style="color:var(--ouro)">Bônus:</b> Treinos Express de 15 min</span></li>
       </ul>
       <p class="de">de <s>R$ 97,00</s> por apenas</p>
       <p class="por"><span>R$</span>47</p>
@@ -390,7 +399,7 @@
       <div class="selo-g"><span><b>7</b>dias</span></div>
       <div>
         <h3>Garantia de 7 dias</h3>
-        <p>Entre, faça os treinos, teste o cardápio. Se não for para você, peça o reembolso pela Hotmart em até 7 dias e receba 100% do valor de volta.</p>
+        <p>Garantia incondicional: entre, faça os treinos, teste o cardápio. Se sentir que não é para você, eu te devolvo 100% do seu dinheiro. Sem perguntas.</p>
       </div>
     </div>
   </div>
@@ -401,13 +410,13 @@
     <span class="rotulo">Dúvidas</span>
     <h2 class="titulo">Perguntas <em>frequentes</em></h2>
     <div class="faq">
-      <details><summary>Sou iniciante. Consigo fazer?</summary><p>Sim. O desafio tem 3 níveis (iniciante, intermediária e avançada), e a equipe de professores direciona você para o treino certo.</p></details>
-      <details><summary>Preciso de academia?</summary><p>Não. Existe a versão para fazer em casa e a versão para academia. Você escolhe.</p></details>
-      <details><summary>Quanto tempo dura?</summary><p>30 dias, divididos em 4 fases: Desperta, Acelera, Intensifica e Transforma. São 5 treinos por semana.</p></details>
-      <details><summary>Como eu recebo os treinos?</summary><p>No grupo exclusivo de alunas no WhatsApp. Todo dia às 5h da manhã chega o link do treino do dia, que abre direto no celular.</p></details>
-      <details><summary>Tem dieta?</summary><p>Sim. Você recebe o protocolo alimentar do desafio, com cardápio para cada semana, substituições, refeição livre e lista de compras.</p></details>
+      <details><summary>Sou iniciante. Consigo fazer?</summary><p>Sim. Os treinos têm progressão semanal, e as aulas gravadas explicam cada exercício com mais detalhe, para quem prefere começar com calma. Qualquer dúvida, é só me chamar no WhatsApp.</p></details>
+      <details><summary>Preciso de academia?</summary><p>Não. Tem treinos de 25 minutos para fazer em casa e treinos de 40 a 60 minutos para a academia. Você escolhe.</p></details>
+      <details><summary>Quanto tempo dura?</summary><p>O desafio tem 30 dias, divididos em 4 fases: Desperta, Acelera, Intensifica e Transforma. E você tem 60 dias de acesso para completar com calma e revisitar o que precisar.</p></details>
+      <details><summary>Como eu recebo os treinos?</summary><p>No aplicativo exclusivo, liberado na hora da compra. Lá estão os treinos com vídeo de cada exercício, as aulas gravadas, o cardápio, a lista de compras e a calculadora de água. Não tem grupo de WhatsApp: você segue no seu ritmo.</p></details>
+      <details><summary>Tem dieta?</summary><p>Sim. Você recebe o protocolo alimentar, uma dieta aceleradora com cardápio simples, ingredientes que você encontra em qualquer mercado e lista de compras no aplicativo.</p></details>
       <details><summary>O desafio é para homens também?</summary><p>Não. O programa foi pensado exclusivamente para mulheres.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Hotmart e recebe todo o valor de volta.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não sentir que é para você, devolvo 100% do seu dinheiro, sem perguntas.</p></details>
     </div>
     <a class="botao cta" href="#">Quero entrar no desafio<small>de R$ 97 por R$ 47</small></a>
   </div>
