@@ -51,6 +51,9 @@
   .botao{display:block;width:100%;max-width:440px;margin:22px auto 0;background:linear-gradient(135deg,var(--ouro),var(--laranja));color:var(--escuro);text-decoration:none;text-align:center;font-weight:800;font-size:1rem;letter-spacing:.5px;text-transform:uppercase;padding:18px 16px;border-radius:14px;box-shadow:0 12px 28px rgba(255,159,67,.35);transition:transform .12s}
   .botao:active{transform:scale(.98)}
   .botao small{display:block;font-size:.74rem;font-weight:600;text-transform:none;letter-spacing:0;opacity:.8;margin-top:1px}
+  .botao small.preco{font-size:1.05rem;font-weight:700;opacity:1;margin-top:4px}
+  .botao small.preco s{opacity:.7}
+  .botao small.preco b{font-size:1.3rem;font-weight:900}
   .pulsa{animation:pulsa 2.4s ease-in-out infinite}
   @keyframes pulsa{0%,100%{box-shadow:0 12px 28px rgba(255,159,67,.3)}50%{box-shadow:0 12px 38px rgba(255,209,102,.6)}}
 
@@ -234,7 +237,7 @@
     <div id="video" class="video horizontal"></div>
     <p class="dica">Assista até o final e toque no botão abaixo</p>
 
-    <a class="botao cta pulsa" href="#">Quero entrar no desafio<small>de R$ 97 por R$ 47</small></a>
+    <a class="botao cta pulsa" href="#">Quero entrar no desafio<small class="preco">de <s>R$ 97</s> por <b>R$ 47</b></small></a>
     <div class="confianca">
       <span><svg class="ico"><use href="#i-lock"/></svg>Compra segura</span>
       <span><svg class="ico"><use href="#i-zap"/></svg>Acesso imediato</span>
@@ -286,7 +289,7 @@
       <div class="fase"><span class="sem">Semana 3</span><div class="nome">Intensifica</div><p>Queima acelerada.</p><div class="barra-prog"><i style="width:75%"></i></div></div>
       <div class="fase"><span class="sem">Semana 4</span><div class="nome">Transforma</div><p>Reta final, resultado máximo.</p><div class="barra-prog"><i style="width:100%"></i></div></div>
     </div>
-    <a class="botao cta" href="#">Quero começar agora<small>de R$ 97 por R$ 47</small></a>
+    <a class="botao cta" href="#">Quero começar agora<small class="preco">de <s>R$ 97</s> por <b>R$ 47</b></small></a>
   </div>
 </section>
 
@@ -419,7 +422,7 @@
       <details><summary>O desafio é para homens também?</summary><p>Não. O programa foi pensado exclusivamente para mulheres.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não sentir que é para você, devolvo 100% do seu dinheiro, sem perguntas.</p></details>
     </div>
-    <a class="botao cta" href="#">Quero entrar no desafio<small>de R$ 97 por R$ 47</small></a>
+    <a class="botao cta" href="#">Quero entrar no desafio<small class="preco">de <s>R$ 97</s> por <b>R$ 47</b></small></a>
   </div>
 </section>
 
