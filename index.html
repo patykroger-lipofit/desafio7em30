@@ -149,6 +149,15 @@
   .oferta .por{font-size:5.4rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-2px}
   .oferta .por span{font-size:1.6rem;font-weight:700;vertical-align:top;margin-right:4px;position:relative;top:14px;letter-spacing:0}
   .oferta .parcela{font-size:1rem;color:var(--txt2);margin-top:6px}
+  .faixa.promo{background:linear-gradient(135deg,var(--ouro),var(--laranja));color:var(--escuro);letter-spacing:1px;font-size:.74rem}
+  .faixa.promo b{font-weight:900}
+  .ct-curto{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .contagem{margin-top:18px;padding:14px 10px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid var(--borda)}
+  .ct-titulo{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ouro)}
+  .relogio{display:flex;justify-content:center;gap:8px;margin-top:10px}
+  .relogio span{min-width:58px;padding:8px 4px;border-radius:10px;background:var(--card2);border:1px solid var(--borda);font-size:.62rem;text-transform:uppercase;letter-spacing:1px;color:var(--txt3)}
+  .relogio b{display:block;font-size:1.6rem;font-weight:900;color:#fff;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .ct-volta{font-size:.8rem;color:var(--txt2);margin-top:10px}
   .formas{font-size:.74rem;color:var(--txt3);margin-top:14px}
 
   .garantia{display:flex;gap:16px;align-items:center;margin-top:16px}
@@ -198,6 +207,13 @@
     // Checkout da Hotmart (oferta de R$ 47). "src" marca a origem da venda: tiktok por padrão, ou o utm_source do link (ex.: whatsapp).
     checkout: "https://pay.hotmart.com/X105597866V?off=f12fsmon&src=tiktok",
 
+    // Prazo da oferta de R$ 47 (horário de Brasília). Depois dele a página mostra R$ 97
+    // e os botões levam para o checkout abaixo. Prazo vazio = oferta sem data para acabar.
+    prazo: "2027-01-11T23:59:59-03:00",
+    prazoTexto: "domingo, 11/01",
+    checkoutDepois: "https://pay.hotmart.com/X105597866V?off=7jim8lb0",   // oferta de R$ 97 na Hotmart
+    parcelaDepois: "à vista ou 2x de R$ 51,05 no cartão",               // texto embaixo do R$ 97
+
     // Vídeo de vendas. Preencha UM dos dois:
     youtubeId: "EYJomNrA8Mo",     // código do YouTube (o que vem depois de "v=" ou de "youtu.be/")
     vimeoId: "", vimeoHash: "",   // ou o número do Vimeo
@@ -206,6 +222,16 @@
     // ID do Pixel do TikTok (opcional). Vazio = desligado.
     tiktokPixel: "DCIORCRC77U2KH6ROJV0"
   };
+  // Oferta encerrada? (?prazo=fim ou ?prazo=ativo na URL servem só para testar)
+  CONFIG.fimPrazo = CONFIG.prazo ? new Date(CONFIG.prazo).getTime() : Infinity;
+  CONFIG.encerrada = /[?&]prazo=fim\b/.test(location.search) ||
+    (!/[?&]prazo=ativo\b/.test(location.search) && Date.now() > CONFIG.fimPrazo);
+  CONFIG.valor = CONFIG.encerrada ? 97 : 47;
+  if (CONFIG.encerrada && CONFIG.checkoutDepois) {
+    const u = new URL(CONFIG.checkoutDepois);
+    if (!u.searchParams.has('src')) u.searchParams.set('src','tiktok');
+    CONFIG.checkout = u.toString();
+  }
 </script>
 
 <!-- Ícones -->
@@ -225,6 +251,7 @@
   <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></symbol>
 </svg>
 
+<div class="faixa promo" hidden>Oferta de Ano Novo: <b>R$ 47</b> até <span data-prazo-texto></span> · termina em <span class="ct-curto" data-ct="curto"></span></div>
 <div class="faixa">Para a mulher que quer secar e definir sem viver na academia</div>
 
 <header class="topo">
@@ -395,6 +422,11 @@
       <p class="de">de <s>R$ 97,00</s> por apenas</p>
       <p class="por"><span>R$</span>47</p>
       <p class="parcela">à vista ou 2x de R$ 24,74 no cartão</p>
+      <div class="contagem" hidden>
+        <p class="ct-titulo">Oferta de Ano Novo termina em</p>
+        <div class="relogio"><span><b data-ct="d">00</b>dias</span><span><b data-ct="h">00</b>horas</span><span><b data-ct="m">00</b>min</span><span><b data-ct="s">00</b>seg</span></div>
+        <p class="ct-volta">Depois de <span data-prazo-texto></span> às 23h59, o valor volta para R$ 97.</p>
+      </div>
       <a class="botao cta pulsa" href="#">Quero entrar agora<small>acesso liberado após a compra</small></a>
       <p class="formas">Cartão · Pix · Boleto · PayPal — pagamento seguro pela Hotmart</p>
     </div>
@@ -488,6 +520,36 @@
     setTimeout(alinhar,300); setTimeout(alinhar,1200);
   })();
 
+  // Prazo da oferta: contador até a data; depois dela, preço cheio (R$ 97)
+  (function(){
+    if (!CONFIG.prazo) return;
+    const $ = s => document.querySelectorAll(s);
+    if (CONFIG.encerrada) {
+      $('.botao small.preco').forEach(e => e.innerHTML = '<b>R$ 97</b>');
+      $('.oferta .de').forEach(e => e.hidden = true);
+      $('.oferta .tag').forEach(e => e.hidden = true);
+      $('.oferta .por').forEach(e => e.innerHTML = '<span>R$</span>97');
+      $('.oferta .parcela').forEach(e => e.textContent = CONFIG.parcelaDepois);
+      $('.barra .p').forEach(e => e.innerHTML = '<b>R$ 97</b>');
+      return;
+    }
+    $('[data-prazo-texto]').forEach(e => e.textContent = CONFIG.prazoTexto);
+    $('.faixa.promo, .contagem').forEach(e => e.hidden = false);
+    $('.faixa:not(.promo)').forEach(e => e.hidden = true);
+    const dd = n => String(n).padStart(2,'0');
+    function tick(){
+      let r = Math.max(0, CONFIG.fimPrazo - Date.now());
+      if (r === 0 && !/[?&]prazo=ativo\b/.test(location.search)) { location.reload(); return; }
+      const d = Math.floor(r/864e5), h = Math.floor(r/36e5)%24, m = Math.floor(r/6e4)%60, s = Math.floor(r/1e3)%60;
+      $('[data-ct="d"]').forEach(e => e.textContent = dd(d));
+      $('[data-ct="h"]').forEach(e => e.textContent = dd(h));
+      $('[data-ct="m"]').forEach(e => e.textContent = dd(m));
+      $('[data-ct="s"]').forEach(e => e.textContent = dd(s));
+      $('[data-ct="curto"]').forEach(e => e.textContent = (d ? d + 'd ' : '') + dd(h) + ':' + dd(m) + ':' + dd(s));
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
   // Botões → checkout (repassa utm_* da URL para a Hotmart)
   (function(){
     const url = new URL(CONFIG.checkout);
@@ -498,7 +560,7 @@
     if (origem) url.searchParams.set('src', origem);
     document.querySelectorAll('.cta').forEach(a=>{
       a.href = url.toString();
-      a.addEventListener('click',()=>{ if(window.ttq) ttq.track('InitiateCheckout',{content_id:'desafio-7em30',content_type:'product',content_name:'Desafio 7 em 30',value:47,currency:'BRL'}); });
+      a.addEventListener('click',()=>{ if(window.ttq) ttq.track('InitiateCheckout',{content_id:'desafio-7em30',content_type:'product',content_name:'Desafio 7 em 30',value:CONFIG.valor,currency:'BRL'}); });
     });
   })();
 
@@ -568,7 +630,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
   ttq.load(CONFIG.tiktokPixel);
   ttq.page();
-  ttq.track('ViewContent', {content_id:'desafio-7em30', content_type:'product', content_name:'Desafio 7 em 30', value:47, currency:'BRL'});
+  ttq.track('ViewContent', {content_id:'desafio-7em30', content_type:'product', content_name:'Desafio 7 em 30', value:CONFIG.valor, currency:'BRL'});
 }(window, document, 'ttq');
 }
 </script>
